@@ -1,0 +1,11 @@
+-- A read-only analyst role and its grants.
+
+DEFINE ROLE MEETUP_ANALYST{{env_suffix}}
+  COMMENT = 'Read-only access to the analytics layer';
+
+GRANT ROLE MEETUP_ANALYST{{env_suffix}} TO ROLE SYSADMIN;
+GRANT USAGE ON WAREHOUSE MEETUP_WH{{env_suffix}}     TO ROLE MEETUP_ANALYST{{env_suffix}};
+GRANT USAGE ON DATABASE MEETUP{{env_suffix}}         TO ROLE MEETUP_ANALYST{{env_suffix}};
+GRANT USAGE ON SCHEMA MEETUP{{env_suffix}}.ANALYTICS TO ROLE MEETUP_ANALYST{{env_suffix}};
+GRANT SELECT ON DYNAMIC TABLE MEETUP{{env_suffix}}.ANALYTICS.EVENT_TURNOUT TO ROLE MEETUP_ANALYST{{env_suffix}};
+GRANT SELECT ON VIEW MEETUP{{env_suffix}}.ANALYTICS.V_CITY_LEADERBOARD     TO ROLE MEETUP_ANALYST{{env_suffix}};
