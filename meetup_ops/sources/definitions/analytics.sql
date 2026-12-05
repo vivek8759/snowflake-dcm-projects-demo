@@ -25,7 +25,12 @@ SELECT CITY,
 FROM MEETUP{{env_suffix}}.ANALYTICS.EVENT_TURNOUT
 GROUP BY CITY;
 
-DEFINE VIEW MEETUP{{env_suffix}}.ANALYTICS.V_DEBUG_RSVPS
-  COMMENT = 'Temporary debug view. Nobody should depend on this.'
+DEFINE VIEW MEETUP{{env_suffix}}.ANALYTICS.V_SHOW_UP_BY_CHANNEL
+  COMMENT = 'Which RSVP channel brings people who actually show up?'
 AS
-SELECT * FROM MEETUP{{env_suffix}}.RAW.RSVPS;
+SELECT RSVP_SOURCE,
+       COUNT(*)             AS RSVPS,
+       COUNT_IF(CHECKED_IN) AS CHECK_INS,
+       ROUND(100 * COUNT_IF(CHECKED_IN) / COUNT(*), 1) AS SHOW_UP_PCT
+FROM MEETUP{{env_suffix}}.RAW.RSVPS
+GROUP BY RSVP_SOURCE;
