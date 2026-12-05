@@ -1,0 +1,28 @@
+manifest_version: 2
+type: DCM_PROJECT
+default_target: DEV
+
+# Each target = one DCM project object + one set of variables.
+# account_identifier is used by Snowflake CLI and Workspaces.
+# Replace it with yours (SELECT CURRENT_ORGANIZATION_NAME() || '-' || CURRENT_ACCOUNT_NAME()).
+targets:
+  DEV:
+    account_identifier: MYORG-MYACCOUNT
+    project_name: DCM_DEMO.PROJECTS.MEETUP_OPS_DEV
+    project_owner: DCM_DEVELOPER
+    templating_config: DEV
+  PROD:
+    account_identifier: MYORG-MYACCOUNT
+    project_name: DCM_DEMO.PROJECTS.MEETUP_OPS_PROD
+    project_owner: DCM_DEVELOPER
+    templating_config: PROD
+
+templating:
+  defaults:
+    wh_size: "X-SMALL"
+  configurations:
+    DEV:
+      env_suffix: "_DEV"
+    PROD:
+      env_suffix: ""
+      wh_size: "SMALL"
