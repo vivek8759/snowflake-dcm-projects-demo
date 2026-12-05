@@ -34,6 +34,18 @@ Tags:
 7. **Data quality**: expectations that fail on bad rows (`TEST ALL`)
 8. **Audit trail**: `SHOW DEPLOYMENTS`
 
+## What it looks like
+
+Plan for `v2`, read straight from Git: the grants, one `ALTER TABLE`, one `CREATE VIEW`, one `DROP VIEW`. None of it written by hand.
+
+![Plan for v2](images/06_plan_v2.png)
+
+A warehouse resized by hand, caught by the next plan:
+
+![Drift caught by plan](images/07_drift_plan.png)
+
+More screenshots from the run are in [`images/`](images/).
+
 ## Run it (trial account is fine)
 
 1. In Snowsight, go to **Workspaces** → **Add new** → **Upload files**, and upload `notebooks/dcm_projects_meetup_ops.ipynb`.
@@ -44,6 +56,8 @@ Tags:
 The notebook reads this public repo directly, so you don't need to fork it. To deploy your own changes, fork it and change the repo URL in sections 1 and 2.
 
 All data is generated sample data. When you're done, the last cell has the cleanup (`EXECUTE DCM PROJECT ... PURGE`).
+
+To run it again from the top, run the cleanup first: a deployment name (`DEPLOY AS "..."`) can only be used once per project.
 
 ## Learn more
 
